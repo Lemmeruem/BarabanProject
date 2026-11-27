@@ -1,0 +1,532 @@
+{
+  "file_path": "data\\processed\\steam_unified.parquet",
+  "file_size_bytes": 2882448694,
+  "file_size_gb": 2.882,
+  "file_size_gib": 2.684,
+  "num_row_groups": 150,
+  "column_count": 72,
+  "schema": [
+    {
+      "name": "row_seq",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "record_type",
+      "parquet_type": "string"
+    },
+    {
+      "name": "appid",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "event_ts",
+      "parquet_type": "timestamp[us]"
+    },
+    {
+      "name": "name",
+      "parquet_type": "string"
+    },
+    {
+      "name": "release_date",
+      "parquet_type": "date32[day]"
+    },
+    {
+      "name": "required_age",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "price",
+      "parquet_type": "double"
+    },
+    {
+      "name": "dlc_count",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "detailed_description",
+      "parquet_type": "string"
+    },
+    {
+      "name": "about_the_game",
+      "parquet_type": "string"
+    },
+    {
+      "name": "short_description",
+      "parquet_type": "string"
+    },
+    {
+      "name": "reviews",
+      "parquet_type": "string"
+    },
+    {
+      "name": "header_image",
+      "parquet_type": "string"
+    },
+    {
+      "name": "website",
+      "parquet_type": "string"
+    },
+    {
+      "name": "support_url",
+      "parquet_type": "string"
+    },
+    {
+      "name": "support_email",
+      "parquet_type": "string"
+    },
+    {
+      "name": "windows",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "mac",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "linux",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "metacritic_score",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "metacritic_url",
+      "parquet_type": "string"
+    },
+    {
+      "name": "achievements",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "recommendations",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "notes",
+      "parquet_type": "string"
+    },
+    {
+      "name": "supported_languages",
+      "parquet_type": "string"
+    },
+    {
+      "name": "full_audio_languages",
+      "parquet_type": "string"
+    },
+    {
+      "name": "packages",
+      "parquet_type": "string"
+    },
+    {
+      "name": "developers",
+      "parquet_type": "string"
+    },
+    {
+      "name": "publishers",
+      "parquet_type": "string"
+    },
+    {
+      "name": "categories",
+      "parquet_type": "string"
+    },
+    {
+      "name": "genres",
+      "parquet_type": "string"
+    },
+    {
+      "name": "screenshots",
+      "parquet_type": "string"
+    },
+    {
+      "name": "movies",
+      "parquet_type": "string"
+    },
+    {
+      "name": "user_score",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "score_rank",
+      "parquet_type": "double"
+    },
+    {
+      "name": "positive",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "negative",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "estimated_owners",
+      "parquet_type": "string"
+    },
+    {
+      "name": "average_playtime_forever",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "average_playtime_2weeks",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "median_playtime_forever",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "median_playtime_2weeks",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "discount",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "peak_ccu",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "tags",
+      "parquet_type": "string"
+    },
+    {
+      "name": "pct_pos_total",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "num_reviews_total",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "pct_pos_recent",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "num_reviews_recent",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "recommendationid",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "game",
+      "parquet_type": "string"
+    },
+    {
+      "name": "author_steamid",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "author_num_games_owned",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "author_num_reviews",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "author_playtime_forever",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "author_playtime_last_two_weeks",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "author_playtime_at_review",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "author_last_played",
+      "parquet_type": "timestamp[us]"
+    },
+    {
+      "name": "language",
+      "parquet_type": "string"
+    },
+    {
+      "name": "review",
+      "parquet_type": "string"
+    },
+    {
+      "name": "timestamp_created",
+      "parquet_type": "timestamp[us]"
+    },
+    {
+      "name": "timestamp_updated",
+      "parquet_type": "timestamp[us]"
+    },
+    {
+      "name": "voted_up",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "votes_up",
+      "parquet_type": "int32"
+    },
+    {
+      "name": "votes_funny",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "weighted_vote_score",
+      "parquet_type": "double"
+    },
+    {
+      "name": "comment_count",
+      "parquet_type": "int64"
+    },
+    {
+      "name": "steam_purchase",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "received_for_free",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "written_during_early_access",
+      "parquet_type": "bool"
+    },
+    {
+      "name": "hidden_in_steam_china",
+      "parquet_type": "bool"
+    }
+  ],
+  "counts": {
+    "total_rows": 14900382,
+    "footer_num_rows": 14900382,
+    "game_rows": 94948,
+    "review_rows": 14805434,
+    "sampling_ratio_pct": 13.0005
+  },
+  "order_and_isolation": {
+    "game_seq_range": [
+      1,
+      94948
+    ],
+    "review_seq_range": [
+      94949,
+      14900382
+    ],
+    "row_seq_gaps": 0,
+    "game_appid_order_violations": 0,
+    "review_timestamp_created_violations": 0,
+    "review_non_null_catalog_cols": {
+      "name": 0,
+      "release_date": 0,
+      "price": 0,
+      "genres": 0
+    },
+    "game_non_null_review_cols": {
+      "recommendationid": 0,
+      "review": 0,
+      "voted_up": 0
+    }
+  },
+  "representativeness": {
+    "positive_reviews": 12672184,
+    "negative_reviews": 2133250,
+    "l2_positive_pct": 85.59,
+    "l1_positive_pct": 85.59,
+    "l2_steam_purchase_pct": 66.02,
+    "l1_steam_purchase_pct": 65.99,
+    "distinct_recommendationid": 14759371,
+    "duplicate_recommendationid_count": 46063,
+    "max_review_length_chars": 9638999,
+    "reviews_longer_than_50000_chars": 21,
+    "matched_reviews_in_full_catalog": 13274930,
+    "orphan_reviews": 1530504,
+    "l2_orphan_reviews_pct": 10.34,
+    "l1_orphan_reviews_pct": 10.3357,
+    "matched_unique_appids": 51213,
+    "orphan_unique_appids": 25695,
+    "yearly_comparison": [
+      {
+        "year": 2010,
+        "l2_count": 3724,
+        "l2_pct": 0.025,
+        "l1_pct": 0.024,
+        "l2_positive_pct": 97.45,
+        "l1_positive_pct": 97.6
+      },
+      {
+        "year": 2011,
+        "l2_count": 24126,
+        "l2_pct": 0.163,
+        "l1_pct": 0.162,
+        "l2_positive_pct": 96.67,
+        "l1_positive_pct": 96.77
+      },
+      {
+        "year": 2012,
+        "l2_count": 33479,
+        "l2_pct": 0.226,
+        "l1_pct": 0.228,
+        "l2_positive_pct": 95.79,
+        "l1_positive_pct": 96.12
+      },
+      {
+        "year": 2013,
+        "l2_count": 111769,
+        "l2_pct": 0.755,
+        "l1_pct": 0.751,
+        "l2_positive_pct": 92.93,
+        "l1_positive_pct": 93.01
+      },
+      {
+        "year": 2014,
+        "l2_count": 431706,
+        "l2_pct": 2.916,
+        "l1_pct": 2.917,
+        "l2_positive_pct": 87.73,
+        "l1_positive_pct": 87.7
+      },
+      {
+        "year": 2015,
+        "l2_count": 544260,
+        "l2_pct": 3.676,
+        "l1_pct": 3.675,
+        "l2_positive_pct": 83.92,
+        "l1_positive_pct": 83.9
+      },
+      {
+        "year": 2016,
+        "l2_count": 760972,
+        "l2_pct": 5.14,
+        "l1_pct": 5.135,
+        "l2_positive_pct": 84.46,
+        "l1_positive_pct": 84.46
+      },
+      {
+        "year": 2017,
+        "l2_count": 941659,
+        "l2_pct": 6.36,
+        "l1_pct": 6.357,
+        "l2_positive_pct": 80.87,
+        "l1_positive_pct": 80.88
+      },
+      {
+        "year": 2018,
+        "l2_count": 857459,
+        "l2_pct": 5.792,
+        "l1_pct": 5.796,
+        "l2_positive_pct": 79.34,
+        "l1_positive_pct": 79.31
+      },
+      {
+        "year": 2019,
+        "l2_count": 1292955,
+        "l2_pct": 8.733,
+        "l1_pct": 8.728,
+        "l2_positive_pct": 86.67,
+        "l1_positive_pct": 86.63
+      },
+      {
+        "year": 2020,
+        "l2_count": 2431291,
+        "l2_pct": 16.422,
+        "l1_pct": 16.421,
+        "l2_positive_pct": 88.37,
+        "l1_positive_pct": 88.38
+      },
+      {
+        "year": 2021,
+        "l2_count": 2540773,
+        "l2_pct": 17.161,
+        "l1_pct": 17.159,
+        "l2_positive_pct": 87.3,
+        "l1_positive_pct": 87.31
+      },
+      {
+        "year": 2022,
+        "l2_count": 2546173,
+        "l2_pct": 17.198,
+        "l1_pct": 17.197,
+        "l2_positive_pct": 85.69,
+        "l1_positive_pct": 85.71
+      },
+      {
+        "year": 2023,
+        "l2_count": 2285088,
+        "l2_pct": 15.434,
+        "l1_pct": 15.449,
+        "l2_positive_pct": 84.03,
+        "l1_positive_pct": 84.0
+      }
+    ],
+    "top5_languages_comparison": [
+      {
+        "language": "english",
+        "l2_count": 6701002,
+        "l2_pct": 45.26,
+        "l1_pct": 45.26,
+        "l2_positive_pct": 86.01
+      },
+      {
+        "language": "schinese",
+        "l2_count": 2286119,
+        "l2_pct": 15.44,
+        "l1_pct": 15.45,
+        "l2_positive_pct": 79.8
+      },
+      {
+        "language": "russian",
+        "l2_count": 1677374,
+        "l2_pct": 11.33,
+        "l1_pct": 11.32,
+        "l2_positive_pct": 86.09
+      },
+      {
+        "language": "spanish",
+        "l2_count": 627937,
+        "l2_pct": 4.24,
+        "l1_pct": 4.25,
+        "l2_positive_pct": 90.78
+      },
+      {
+        "language": "brazilian",
+        "l2_count": 612930,
+        "l2_pct": 4.14,
+        "l1_pct": 4.14,
+        "l2_positive_pct": 91.63
+      }
+    ]
+  },
+  "streaming_batch_test": {
+    "batch_size": 200000,
+    "batch_count": 75,
+    "rows_read": 14900382,
+    "elapsed_seconds": 14.683,
+    "throughput_rows_per_sec": 1014797,
+    "max_batch_arrow_nbytes_mb": 538.03,
+    "arrow_pool_peak_mb": 3069.29,
+    "tracemalloc_current_mb": 0.01,
+    "tracemalloc_peak_mb": 0.02,
+    "process_rss_before_mb": 52.19,
+    "process_rss_after_mb": 3572.77,
+    "process_peak_rss_mb": 3604.94,
+    "row_group_benchmark": {
+      "num_row_groups": 150,
+      "rows_read": 14900382,
+      "elapsed_seconds": 20.466,
+      "max_live_arrow_mb": 623.61,
+      "after_loop_live_arrow_mb": 0.07
+    }
+  },
+  "checks": {
+    "reviews_in_10m_20m_range": true,
+    "game_count_matches_full_catalog": true,
+    "invalid_record_type_zero": true,
+    "games_strictly_first": true,
+    "row_seq_contiguous_1_to_N": true,
+    "games_sorted_by_appid_asc": true,
+    "reviews_sorted_by_timestamp_created_asc": true,
+    "review_catalog_fields_100pct_null": true,
+    "game_review_fields_100pct_null": true,
+    "streaming_read_row_count_matches": true
+  },
+  "all_checks_passed": true
+}

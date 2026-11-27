@@ -1,0 +1,1791 @@
+{
+  "generated_at_utc": "2026-11-27 18:56:49 UTC",
+  "duckdb_version": "2.0.1",
+  "pyarrow_version": "26.0.1",
+  "hf_metadata": {
+    "repo_id": "adde023/steam-reviews",
+    "sha": "d0ec12b33dffb8109b683b2e07780e2fc6b97187",
+    "last_modified": "2026-03-12T14:51:00+00:00",
+    "tags": [
+      "size_categories:100M<n<1B",
+      "format:parquet",
+      "modality:tabular",
+      "modality:text",
+      "library:datasets",
+      "library:dask",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us"
+    ],
+    "file_count": 665,
+    "total_size_bytes": 23463652826
+  },
+  "catalog_full": {
+    "label": "full",
+    "file_path": "data\\raw\\games\\games_march2025_full.csv",
+    "file_size_bytes": 471492150,
+    "file_size_mb": 449.65,
+    "row_count": 94948,
+    "column_count": 47,
+    "columns": [
+      {
+        "name": "appid",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR",
+        "null_count": 2,
+        "empty_str_count": 0,
+        "missing_count": 2,
+        "missing_pct": 0.0021
+      },
+      {
+        "name": "release_date",
+        "type": "DATE",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "required_age",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "price",
+        "type": "DOUBLE",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "dlc_count",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "detailed_description",
+        "type": "VARCHAR",
+        "null_count": 5426,
+        "empty_str_count": 0,
+        "missing_count": 5426,
+        "missing_pct": 5.7147
+      },
+      {
+        "name": "about_the_game",
+        "type": "VARCHAR",
+        "null_count": 5449,
+        "empty_str_count": 0,
+        "missing_count": 5449,
+        "missing_pct": 5.7389
+      },
+      {
+        "name": "short_description",
+        "type": "VARCHAR",
+        "null_count": 5349,
+        "empty_str_count": 0,
+        "missing_count": 5349,
+        "missing_pct": 5.6336
+      },
+      {
+        "name": "reviews",
+        "type": "VARCHAR",
+        "null_count": 84520,
+        "empty_str_count": 0,
+        "missing_count": 84520,
+        "missing_pct": 89.0171
+      },
+      {
+        "name": "header_image",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "website",
+        "type": "VARCHAR",
+        "null_count": 53754,
+        "empty_str_count": 0,
+        "missing_count": 53754,
+        "missing_pct": 56.6141
+      },
+      {
+        "name": "support_url",
+        "type": "VARCHAR",
+        "null_count": 50763,
+        "empty_str_count": 0,
+        "missing_count": 50763,
+        "missing_pct": 53.464
+      },
+      {
+        "name": "support_email",
+        "type": "VARCHAR",
+        "null_count": 16100,
+        "empty_str_count": 0,
+        "missing_count": 16100,
+        "missing_pct": 16.9566
+      },
+      {
+        "name": "windows",
+        "type": "BOOLEAN",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "mac",
+        "type": "BOOLEAN",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "linux",
+        "type": "BOOLEAN",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "metacritic_score",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "metacritic_url",
+        "type": "VARCHAR",
+        "null_count": 91372,
+        "empty_str_count": 0,
+        "missing_count": 91372,
+        "missing_pct": 96.2337
+      },
+      {
+        "name": "achievements",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "recommendations",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "notes",
+        "type": "VARCHAR",
+        "null_count": 78296,
+        "empty_str_count": 0,
+        "missing_count": 78296,
+        "missing_pct": 82.462
+      },
+      {
+        "name": "supported_languages",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "full_audio_languages",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "packages",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "developers",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "publishers",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "categories",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "genres",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "screenshots",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "movies",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "user_score",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "score_rank",
+        "type": "DOUBLE",
+        "null_count": 94909,
+        "empty_str_count": 0,
+        "missing_count": 94909,
+        "missing_pct": 99.9589
+      },
+      {
+        "name": "positive",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "negative",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "estimated_owners",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "average_playtime_forever",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "average_playtime_2weeks",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "median_playtime_forever",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "median_playtime_2weeks",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "discount",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "peak_ccu",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "tags",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "pct_pos_total",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "num_reviews_total",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "pct_pos_recent",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "num_reviews_recent",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    ],
+    "uniqueness": {
+      "appid_non_null": 94948,
+      "appid_distinct": 94948,
+      "appid_duplicates": 0,
+      "appid_nulls": 0,
+      "appid_min": 20,
+      "appid_max": 3570420,
+      "name_distinct": 94191,
+      "name_duplicates": 757
+    },
+    "formats": {
+      "release_date": {
+        "min": "1997-06-30",
+        "max": "2025-03-10",
+        "null_count": 0,
+        "after_2025_03_31": 0,
+        "before_1990_01_01": 0,
+        "raw_iso_yyyy_mm_dd": 94948,
+        "raw_non_iso": 0
+      },
+      "price": {
+        "min": 0.0,
+        "max": 999.98,
+        "mean": 6.9114,
+        "median": 3.99,
+        "p95": 19.99,
+        "zero_count": 19420,
+        "zero_pct": 20.45,
+        "negative_count": 0,
+        "discount_min": 0,
+        "discount_max": 100
+      },
+      "estimated_owners": {
+        "distinct_count": 15,
+        "top_values": [
+          {
+            "value": "0 - 20000",
+            "count": 59379
+          },
+          {
+            "value": "0 - 0",
+            "count": 13656
+          },
+          {
+            "value": "20000 - 50000",
+            "count": 9692
+          },
+          {
+            "value": "50000 - 100000",
+            "count": 4558
+          },
+          {
+            "value": "100000 - 200000",
+            "count": 3009
+          },
+          {
+            "value": "200000 - 500000",
+            "count": 2474
+          },
+          {
+            "value": "500000 - 1000000",
+            "count": 1042
+          },
+          {
+            "value": "1000000 - 2000000",
+            "count": 576
+          },
+          {
+            "value": "2000000 - 5000000",
+            "count": 376
+          },
+          {
+            "value": "5000000 - 10000000",
+            "count": 108
+          },
+          {
+            "value": "10000000 - 20000000",
+            "count": 42
+          },
+          {
+            "value": "20000000 - 50000000",
+            "count": 24
+          },
+          {
+            "value": "50000000 - 100000000",
+            "count": 10
+          },
+          {
+            "value": "100000000 - 200000000",
+            "count": 1
+          },
+          {
+            "value": "200000000 - 500000000",
+            "count": 1
+          }
+        ]
+      },
+      "collections": {
+        "genres_empty_list_count": 5441,
+        "tags_empty_list_count": 22117,
+        "tags_empty_dict_count": 0,
+        "developers_empty_list_count": 5451,
+        "publishers_empty_list_count": 5780
+      },
+      "sample_field_values": [
+        {
+          "appid": 466170,
+          "name": "Idling to Rule the Gods",
+          "release_date": "2016-05-27",
+          "price": 0.0,
+          "estimated_owners": "200000 - 500000",
+          "genres": "['Casual', 'Indie', 'Simulation', 'Strategy', 'Free To Play']",
+          "tags": "{'Free to Play': 263, 'Indie': 229, 'Simulation': 227, 'Casual': 220, 'Singleplayer': 219, 'Text-Based': 218, 'Strategy': 210, 'God Game': 195, 'Management':...",
+          "developers": "['Shugasu GmbH']",
+          "publishers": "['Shugasu GmbH']"
+        },
+        {
+          "appid": 463270,
+          "name": "Ghost 1.0",
+          "release_date": "2016-06-06",
+          "price": 12.99,
+          "estimated_owners": "100000 - 200000",
+          "genres": "['Action', 'Adventure', 'Indie']",
+          "tags": "{'Indie': 93, 'Metroidvania': 93, 'Action': 84, 'Roguevania': 74, 'Female Protagonist': 69, 'Adventure': 68, 'Cyberpunk': 60, 'Platformer': 52, '2D': 49, 'Sc...",
+          "developers": "['@unepic_fran']",
+          "publishers": "['Unepic Games']"
+        }
+      ]
+    }
+  },
+  "catalog_cleaned": {
+    "label": "cleaned",
+    "file_path": "data\\raw\\games\\games_march2025_cleaned.csv",
+    "file_size_bytes": 468641107,
+    "file_size_mb": 446.93,
+    "row_count": 89618,
+    "column_count": 47,
+    "columns": [
+      {
+        "name": "appid",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "release_date",
+        "type": "DATE",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "required_age",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "price",
+        "type": "DOUBLE",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "dlc_count",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "detailed_description",
+        "type": "VARCHAR",
+        "null_count": 197,
+        "empty_str_count": 0,
+        "missing_count": 197,
+        "missing_pct": 0.2198
+      },
+      {
+        "name": "about_the_game",
+        "type": "VARCHAR",
+        "null_count": 220,
+        "empty_str_count": 0,
+        "missing_count": 220,
+        "missing_pct": 0.2455
+      },
+      {
+        "name": "short_description",
+        "type": "VARCHAR",
+        "null_count": 120,
+        "empty_str_count": 0,
+        "missing_count": 120,
+        "missing_pct": 0.1339
+      },
+      {
+        "name": "reviews",
+        "type": "VARCHAR",
+        "null_count": 79217,
+        "empty_str_count": 0,
+        "missing_count": 79217,
+        "missing_pct": 88.3941
+      },
+      {
+        "name": "header_image",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "website",
+        "type": "VARCHAR",
+        "null_count": 48504,
+        "empty_str_count": 0,
+        "missing_count": 48504,
+        "missing_pct": 54.1231
+      },
+      {
+        "name": "support_url",
+        "type": "VARCHAR",
+        "null_count": 45508,
+        "empty_str_count": 0,
+        "missing_count": 45508,
+        "missing_pct": 50.78
+      },
+      {
+        "name": "support_email",
+        "type": "VARCHAR",
+        "null_count": 10820,
+        "empty_str_count": 0,
+        "missing_count": 10820,
+        "missing_pct": 12.0735
+      },
+      {
+        "name": "windows",
+        "type": "BOOLEAN",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "mac",
+        "type": "BOOLEAN",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "linux",
+        "type": "BOOLEAN",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "metacritic_score",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "metacritic_url",
+        "type": "VARCHAR",
+        "null_count": 86071,
+        "empty_str_count": 0,
+        "missing_count": 86071,
+        "missing_pct": 96.0421
+      },
+      {
+        "name": "achievements",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "recommendations",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "notes",
+        "type": "VARCHAR",
+        "null_count": 72975,
+        "empty_str_count": 0,
+        "missing_count": 72975,
+        "missing_pct": 81.429
+      },
+      {
+        "name": "supported_languages",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "full_audio_languages",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "packages",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "developers",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "publishers",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "categories",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "genres",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "screenshots",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "movies",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "user_score",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "score_rank",
+        "type": "DOUBLE",
+        "null_count": 89579,
+        "empty_str_count": 0,
+        "missing_count": 89579,
+        "missing_pct": 99.9565
+      },
+      {
+        "name": "positive",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "negative",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "estimated_owners",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "average_playtime_forever",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "average_playtime_2weeks",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "median_playtime_forever",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "median_playtime_2weeks",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "discount",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "peak_ccu",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "tags",
+        "type": "VARCHAR",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "pct_pos_total",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "num_reviews_total",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "pct_pos_recent",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "num_reviews_recent",
+        "type": "BIGINT",
+        "null_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    ],
+    "uniqueness": {
+      "appid_non_null": 89618,
+      "appid_distinct": 89618,
+      "appid_duplicates": 0,
+      "appid_nulls": 0,
+      "appid_min": 20,
+      "appid_max": 3542350,
+      "name_distinct": 88899,
+      "name_duplicates": 719
+    },
+    "formats": {
+      "release_date": {
+        "min": "1997-06-30",
+        "max": "2025-03-10",
+        "null_count": 0,
+        "after_2025_03_31": 0,
+        "before_1990_01_01": 0,
+        "raw_iso_yyyy_mm_dd": 89618,
+        "raw_non_iso": 0
+      },
+      "price": {
+        "min": 0.0,
+        "max": 999.98,
+        "mean": 7.3096,
+        "median": 4.99,
+        "p95": 19.99,
+        "zero_count": 14160,
+        "zero_pct": 15.8,
+        "negative_count": 0,
+        "discount_min": 0,
+        "discount_max": 100
+      },
+      "estimated_owners": {
+        "distinct_count": 15,
+        "top_values": [
+          {
+            "value": "0 - 20000",
+            "count": 59320
+          },
+          {
+            "value": "20000 - 50000",
+            "count": 9683
+          },
+          {
+            "value": "0 - 0",
+            "count": 8418
+          },
+          {
+            "value": "50000 - 100000",
+            "count": 4552
+          },
+          {
+            "value": "100000 - 200000",
+            "count": 3005
+          },
+          {
+            "value": "200000 - 500000",
+            "count": 2469
+          },
+          {
+            "value": "500000 - 1000000",
+            "count": 1038
+          },
+          {
+            "value": "1000000 - 2000000",
+            "count": 574
+          },
+          {
+            "value": "2000000 - 5000000",
+            "count": 373
+          },
+          {
+            "value": "5000000 - 10000000",
+            "count": 108
+          },
+          {
+            "value": "10000000 - 20000000",
+            "count": 42
+          },
+          {
+            "value": "20000000 - 50000000",
+            "count": 24
+          },
+          {
+            "value": "50000000 - 100000000",
+            "count": 10
+          },
+          {
+            "value": "200000000 - 500000000",
+            "count": 1
+          },
+          {
+            "value": "100000000 - 200000000",
+            "count": 1
+          }
+        ]
+      },
+      "collections": {
+        "genres_empty_list_count": 212,
+        "tags_empty_list_count": 16872,
+        "tags_empty_dict_count": 0,
+        "developers_empty_list_count": 221,
+        "publishers_empty_list_count": 547
+      },
+      "sample_field_values": [
+        {
+          "appid": 730,
+          "name": "Counter-Strike 2",
+          "release_date": "2012-08-21",
+          "price": 0.0,
+          "estimated_owners": "100000000 - 200000000",
+          "genres": "['Action', 'Free To Play']",
+          "tags": "{'FPS': 90857, 'Shooter': 65397, 'Multiplayer': 62332, 'Competitive': 53359, 'Action': 47512, 'Team-Based': 46430, 'e-sports': 43533, 'Tactical': 41354, 'Fir...",
+          "developers": "['Valve']",
+          "publishers": "['Valve']"
+        },
+        {
+          "appid": 578080,
+          "name": "PUBG: BATTLEGROUNDS",
+          "release_date": "2017-12-21",
+          "price": 0.0,
+          "estimated_owners": "50000000 - 100000000",
+          "genres": "['Action', 'Adventure', 'Massively Multiplayer', 'Free To Play']",
+          "tags": "{'Survival': 14838, 'Shooter': 12727, 'Battle Royale': 10877, 'Multiplayer': 10837, 'FPS': 8428, 'PvP': 7703, 'Third-Person Shooter': 7322, 'Action': 6013, '...",
+          "developers": "['PUBG Corporation']",
+          "publishers": "['KRAFTON, Inc.']"
+        }
+      ]
+    }
+  },
+  "catalog_comparison": {
+    "full_row_count": 94948,
+    "cleaned_row_count": 89618,
+    "diff_row_count": 5330,
+    "in_full_not_in_cleaned": 5330,
+    "in_cleaned_not_in_full": 0,
+    "modified_common_key_fields": 0,
+    "removed_breakdown": {
+      "total_removed": 5330,
+      "playtest": 5219,
+      "server_or_test_server": 18,
+      "duplicate_name_in_cleaned": 26,
+      "other": 67,
+      "zero_owners": 5238,
+      "zero_pos_neg": 5245,
+      "zero_or_null_num_reviews_total": 3156
+    },
+    "removed_examples": [
+      {
+        "appid": 488821,
+        "name": "Tom Clancy's Rainbow Six® Siege",
+        "release_date": "2015-12-01",
+        "price": 19.99,
+        "estimated_owners": "0 - 20000",
+        "positive": 312232,
+        "negative": 64137,
+        "num_reviews_total": 1168404,
+        "genres": "['Action']",
+        "removal_reason": "Duplicate name in cleaned"
+      },
+      {
+        "appid": 488822,
+        "name": "Tom Clancy's Rainbow Six® Siege",
+        "release_date": "2015-12-01",
+        "price": 19.99,
+        "estimated_owners": "0 - 20000",
+        "positive": 312397,
+        "negative": 64151,
+        "num_reviews_total": 1168404,
+        "genres": "['Action']",
+        "removal_reason": "Duplicate name in cleaned"
+      },
+      {
+        "appid": 52003,
+        "name": "Portal",
+        "release_date": "2007-10-10",
+        "price": 9.99,
+        "estimated_owners": "0 - 20000",
+        "positive": 56620,
+        "negative": 1154,
+        "num_reviews_total": 150293,
+        "genres": "['Action']",
+        "removal_reason": "Other (incl. real games)"
+      },
+      {
+        "appid": 1962391,
+        "name": "EA SPORTS™ FIFA 23",
+        "release_date": "2022-09-30",
+        "price": 0.0,
+        "estimated_owners": "0 - 20000",
+        "positive": 0,
+        "negative": 0,
+        "num_reviews_total": 124427,
+        "genres": "['Simulation', 'Sports']",
+        "removal_reason": "Other (incl. real games)"
+      },
+      {
+        "appid": 1952710,
+        "name": "BACKGAMMON Playtest",
+        "release_date": "2023-10-10",
+        "price": 0.0,
+        "estimated_owners": "0 - 0",
+        "positive": 0,
+        "negative": 0,
+        "num_reviews_total": 716546,
+        "genres": "[]",
+        "removal_reason": "Playtest"
+      }
+    ]
+  },
+  "reviews": {
+    "shard_count": 663,
+    "total_size_bytes": 23463649848,
+    "total_size_gb": 23.464,
+    "total_size_gib": 21.852,
+    "footer_total_rows": 113883717,
+    "total_rows": 113883717,
+    "schema_mismatches_across_shards": [],
+    "column_count": 25,
+    "columns": [
+      {
+        "name": "recommendationid",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "appid",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "game",
+        "parquet_type": "large_string",
+        "duckdb_type": "VARCHAR",
+        "null_count": 5266,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 5266,
+        "missing_pct": 0.0046
+      },
+      {
+        "name": "author_steamid",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "author_num_games_owned",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "author_num_reviews",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "author_playtime_forever",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 8,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 8,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "author_playtime_last_two_weeks",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 8,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 8,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "author_playtime_at_review",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "author_last_played",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 8,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 8,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "language",
+        "parquet_type": "large_string",
+        "duckdb_type": "VARCHAR",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "review",
+        "parquet_type": "large_string",
+        "duckdb_type": "VARCHAR",
+        "null_count": 1532,
+        "nan_count": 0,
+        "empty_str_count": 48472,
+        "missing_count": 50004,
+        "missing_pct": 0.0439
+      },
+      {
+        "name": "timestamp_created",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "timestamp_updated",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "voted_up",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "votes_up",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "votes_funny",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "weighted_vote_score",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "comment_count",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "steam_purchase",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "received_for_free",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "written_during_early_access",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "hidden_in_steam_china",
+        "parquet_type": "double",
+        "duckdb_type": "DOUBLE",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "name": "steam_china_location",
+        "parquet_type": "large_string",
+        "duckdb_type": "VARCHAR",
+        "null_count": 113882695,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 113882695,
+        "missing_pct": 99.9991
+      },
+      {
+        "name": "__null_dask_index__",
+        "parquet_type": "int64",
+        "duckdb_type": "BIGINT",
+        "null_count": 0,
+        "nan_count": 0,
+        "empty_str_count": 0,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    ],
+    "identifiers": {
+      "recommendationid": {
+        "parquet_type": "double",
+        "distinct_count": 113530421,
+        "duplicate_count": 353296,
+        "min": 43,
+        "max": 149450036,
+        "fractional_count": 0,
+        "non_positive_count": 0,
+        "exceeds_float64_exact_int_2_53": 0,
+        "fits_bigint": true
+      },
+      "appid": {
+        "parquet_type": "double",
+        "distinct_count": 105893,
+        "min": 10,
+        "max": 2660040,
+        "fractional_count": 0,
+        "non_positive_count": 0,
+        "exceeds_float64_exact_int_2_53": 0,
+        "fits_int32": true,
+        "fits_bigint": true
+      },
+      "author_steamid": {
+        "parquet_type": "double",
+        "distinct_count": 27975166,
+        "min": 7.656119796026573e+16,
+        "max": 7.65611995685682e+16,
+        "fractional_count": 0,
+        "exceeds_float64_exact_int_2_53": 113883717
+      }
+    },
+    "dates": {
+      "format": "Unix timestamp (seconds, stored as IEEE-754 double)",
+      "timestamp_created_min": 1287181492.0,
+      "timestamp_created_min_utc": "2010-10-15 22:24:52 UTC",
+      "timestamp_created_max": 1699028185.0,
+      "timestamp_created_max_utc": "2023-11-03 16:16:25 UTC",
+      "timestamp_updated_min_utc": "2010-10-15 22:24:52 UTC",
+      "timestamp_updated_max_utc": "2023-11-03 21:30:07 UTC",
+      "author_last_played_min": 0.0,
+      "author_last_played_max": 1699061207.0,
+      "created_non_positive": 0,
+      "created_before_steam_launch_2003_09_12": 0,
+      "created_after_2026_03_13": 0,
+      "updated_before_created": 2,
+      "yearly_distribution": [
+        {
+          "year": 2010,
+          "count": 27512,
+          "pct": 0.024,
+          "positive_pct": 97.6
+        },
+        {
+          "year": 2011,
+          "count": 184232,
+          "pct": 0.162,
+          "positive_pct": 96.77
+        },
+        {
+          "year": 2012,
+          "count": 259743,
+          "pct": 0.228,
+          "positive_pct": 96.12
+        },
+        {
+          "year": 2013,
+          "count": 855261,
+          "pct": 0.751,
+          "positive_pct": 93.01
+        },
+        {
+          "year": 2014,
+          "count": 3322229,
+          "pct": 2.917,
+          "positive_pct": 87.7
+        },
+        {
+          "year": 2015,
+          "count": 4185174,
+          "pct": 3.675,
+          "positive_pct": 83.9
+        },
+        {
+          "year": 2016,
+          "count": 5848031,
+          "pct": 5.135,
+          "positive_pct": 84.46
+        },
+        {
+          "year": 2017,
+          "count": 7239809,
+          "pct": 6.357,
+          "positive_pct": 80.88
+        },
+        {
+          "year": 2018,
+          "count": 6601068,
+          "pct": 5.796,
+          "positive_pct": 79.31
+        },
+        {
+          "year": 2019,
+          "count": 9939739,
+          "pct": 8.728,
+          "positive_pct": 86.63
+        },
+        {
+          "year": 2020,
+          "count": 18701405,
+          "pct": 16.421,
+          "positive_pct": 88.38
+        },
+        {
+          "year": 2021,
+          "count": 19541834,
+          "pct": 17.159,
+          "positive_pct": 87.31
+        },
+        {
+          "year": 2022,
+          "count": 19584215,
+          "pct": 17.197,
+          "positive_pct": 85.71
+        },
+        {
+          "year": 2023,
+          "count": 17593465,
+          "pct": 15.449,
+          "positive_pct": 84.0
+        }
+      ]
+    },
+    "playtime": {
+      "author_playtime_forever": {
+        "missing_count": 8,
+        "zero_count": 1735970,
+        "zero_pct": 1.52,
+        "negative_count": 0,
+        "min": 0.0,
+        "max": 6007985.0,
+        "mean": 15394.05,
+        "median": 2291.0,
+        "p90": 38805.0,
+        "p99": 198931.0
+      },
+      "author_playtime_at_review": {
+        "missing_count": 0,
+        "zero_count": 1871268,
+        "zero_pct": 1.64,
+        "negative_count": 0,
+        "min": 0.0,
+        "max": 4880175.0,
+        "mean": 7092.72,
+        "median": 918.0,
+        "p90": 15295.0,
+        "p99": 104250.0
+      },
+      "author_playtime_last_two_weeks": {
+        "missing_count": 8,
+        "zero_count": 100949213,
+        "zero_pct": 88.64,
+        "negative_count": 0,
+        "min": 0.0,
+        "max": 112370.0,
+        "mean": 80.7,
+        "median": 0.0,
+        "p90": 12.0,
+        "p99": 2020.0
+      }
+    },
+    "languages": {
+      "distinct_count": 29,
+      "top_10": [
+        {
+          "language": "english",
+          "count": 51544612,
+          "pct": 45.26,
+          "positive_pct": 86.0
+        },
+        {
+          "language": "schinese",
+          "count": 17589884,
+          "pct": 15.45,
+          "positive_pct": 79.8
+        },
+        {
+          "language": "russian",
+          "count": 12896431,
+          "pct": 11.32,
+          "positive_pct": 86.07
+        },
+        {
+          "language": "spanish",
+          "count": 4837434,
+          "pct": 4.25,
+          "positive_pct": 90.83
+        },
+        {
+          "language": "brazilian",
+          "count": 4713067,
+          "pct": 4.14,
+          "positive_pct": 91.55
+        },
+        {
+          "language": "german",
+          "count": 3853271,
+          "pct": 3.38,
+          "positive_pct": 84.66
+        },
+        {
+          "language": "turkish",
+          "count": 3406605,
+          "pct": 2.99,
+          "positive_pct": 86.84
+        },
+        {
+          "language": "polish",
+          "count": 2859445,
+          "pct": 2.51,
+          "positive_pct": 90.24
+        },
+        {
+          "language": "french",
+          "count": 2614302,
+          "pct": 2.3,
+          "positive_pct": 86.28
+        },
+        {
+          "language": "koreana",
+          "count": 2281000,
+          "pct": 2.0,
+          "positive_pct": 82.5
+        }
+      ]
+    },
+    "sentiment_and_flags": {
+      "voted_up_positive": 97470855,
+      "voted_up_negative": 16412862,
+      "voted_up_positive_pct": 85.59,
+      "voted_up_negative_pct": 14.41,
+      "steam_purchase_true": 75154791,
+      "steam_purchase_false": 38728926,
+      "steam_purchase_true_pct": 65.99,
+      "received_for_free_true": 4671864,
+      "received_for_free_pct": 4.1,
+      "written_during_early_access_true": 12265383,
+      "written_during_early_access_pct": 10.77
+    },
+    "review_text": {
+      "avg_length_chars": 185.74,
+      "max_length_chars": 9801289,
+      "min_length_chars": 1,
+      "median_length_chars": 40.0,
+      "p95_length_chars": 803.0,
+      "empty_or_null_count": 50004,
+      "empty_or_null_pct": 0.04
+    }
+  },
+  "cross_check": {
+    "full": {
+      "total_reviews": 113883717,
+      "matched_reviews": 102112992,
+      "matched_reviews_pct": 89.6643,
+      "orphan_reviews": 11770725,
+      "orphan_reviews_pct": 10.3357,
+      "total_review_appids": 105893,
+      "matched_appids": 63966,
+      "matched_appids_pct": 60.41,
+      "orphan_appids": 41927,
+      "orphan_appids_pct": 39.59,
+      "total_catalog_appids": 94948,
+      "catalog_with_reviews": 63966,
+      "catalog_without_reviews": 30982,
+      "catalog_without_reviews_pct": 32.63,
+      "top_10_orphaned_appids": [
+        {
+          "appid": 550,
+          "review_count": 789098,
+          "sample_game": "Left 4 Dead 2"
+        },
+        {
+          "appid": 620,
+          "review_count": 363105,
+          "sample_game": "Portal 2"
+        },
+        {
+          "appid": 10,
+          "review_count": 225622,
+          "sample_game": "Counter-Strike"
+        },
+        {
+          "appid": 1281930,
+          "review_count": 211041,
+          "sample_game": "tModLoader"
+        },
+        {
+          "appid": 1293830,
+          "review_count": 196700,
+          "sample_game": "Forza Horizon 4"
+        },
+        {
+          "appid": 8930,
+          "review_count": 194020,
+          "sample_game": "Sid Meier's Civilization V"
+        },
+        {
+          "appid": 22380,
+          "review_count": 186801,
+          "sample_game": "Fallout: New Vegas"
+        },
+        {
+          "appid": 220,
+          "review_count": 174099,
+          "sample_game": "Half-Life 2"
+        },
+        {
+          "appid": 400,
+          "review_count": 141675,
+          "sample_game": "Portal"
+        },
+        {
+          "appid": 1811260,
+          "review_count": 141619,
+          "sample_game": "EA SPORTS™ FIFA 23"
+        }
+      ]
+    },
+    "cleaned": {
+      "total_reviews": 113883717,
+      "matched_reviews": 101744259,
+      "matched_reviews_pct": 89.3405,
+      "orphan_reviews": 12139458,
+      "orphan_reviews_pct": 10.6595,
+      "total_review_appids": 105893,
+      "matched_appids": 62972,
+      "matched_appids_pct": 59.47,
+      "orphan_appids": 42921,
+      "orphan_appids_pct": 40.53,
+      "total_catalog_appids": 89618,
+      "catalog_with_reviews": 62972,
+      "catalog_without_reviews": 26646,
+      "catalog_without_reviews_pct": 29.73,
+      "top_10_orphaned_appids": [
+        {
+          "appid": 550,
+          "review_count": 789098,
+          "sample_game": "Left 4 Dead 2"
+        },
+        {
+          "appid": 620,
+          "review_count": 363105,
+          "sample_game": "Portal 2"
+        },
+        {
+          "appid": 10,
+          "review_count": 225622,
+          "sample_game": "Counter-Strike"
+        },
+        {
+          "appid": 1281930,
+          "review_count": 211041,
+          "sample_game": "tModLoader"
+        },
+        {
+          "appid": 1293830,
+          "review_count": 196700,
+          "sample_game": "Forza Horizon 4"
+        },
+        {
+          "appid": 8930,
+          "review_count": 194020,
+          "sample_game": "Sid Meier's Civilization V"
+        },
+        {
+          "appid": 22380,
+          "review_count": 186801,
+          "sample_game": "Fallout: New Vegas"
+        },
+        {
+          "appid": 220,
+          "review_count": 174099,
+          "sample_game": "Half-Life 2"
+        },
+        {
+          "appid": 400,
+          "review_count": 141675,
+          "sample_game": "Portal"
+        },
+        {
+          "appid": 1811260,
+          "review_count": 141619,
+          "sample_game": "EA SPORTS™ FIFA 23"
+        }
+      ]
+    }
+  }
+}
