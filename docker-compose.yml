@@ -1,0 +1,47 @@
+# Н1. Локальная среда хранилища Steam DWH.
+#
+# PostgreSQL 17 в контейнере. Порт 5433, потому что 5432 уже занят
+# локальным PostgreSQL 18 на этой машине.
+#
+# SQL-файлы из ./sql применяются автоматически только при первом создании
+# тома (пустая БД). Чтобы применить их заново:
+#   docker compose down -v && docker compose up -d
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: baraban-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-steam_dwh}
+      POSTGRES_USER: ${POSTGRES_USER:-steam}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-steam_dev_password}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=64MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_wal_size=4GB
+      - -c
+      - timezone=UTC
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  pgdata:
+    name: baraban_pgdata
