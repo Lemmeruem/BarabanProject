@@ -70,7 +70,7 @@ erDiagram
 
 ## Source-to-Target Mapping
 
-Источник Л2 — [спецификация 72 колонок](L2_parquet_spec.md). Полевая карта `Parquet → RAW → ODS → DDS` опирается на [таблицу Н1](N1_ddl_spec.md#5-карта-полей-parquet---raw---ods---dds) и DDL из ветки Никиты. Таблица ниже уточняет правила преобразования, NULL и проверки для неоднозначных случаев.
+Источник Л2 — [спецификация 72 колонок](L2_parquet_spec.md). Полевая карта `Parquet → RAW → ODS → DDS` опирается на [таблицу Н1](https://github.com/Lemmeruem/BarabanProject/blob/8b513634ab8d03b282bec6d1dcf04733ca2a220c/docs/N1_ddl_spec.md#5-карта-полей-parquet---raw---ods---dds) и DDL из ветки Никиты. Таблица ниже уточняет правила преобразования, NULL и проверки для неоднозначных случаев.
 
 | Поле или группа | Правило К2 |
 |---|---|
