@@ -1,0 +1,132 @@
+# Л4. Облегчённая среда Apache Airflow поверх docker-compose.yml Никиты.
+#
+# Запуск (PostgreSQL DWH + Airflow):
+#   docker compose -f docker-compose.yml -f docker-compose.airflow.yml up -d --build
+#
+# Обычный `docker compose up -d` по-прежнему поднимает ТОЛЬКО baraban-postgres.
+
+x-airflow-common: &airflow-common
+  build:
+    context: ./airflow
+    dockerfile: Dockerfile
+  image: baraban-airflow:2.10.5-py3.11
+  env_file:
+    - .env
+  environment: &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:-airflow_dev_password}@airflow-postgres:5432/${AIRFLOW_DB_NAME:-airflow}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:-steam_dwh_local_secret_key_change_me}
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    # Подключение к DWH (baraban-postgres внутри Docker-сети)
+    DWH_HOST: ${DWH_HOST:-postgres}
+    DWH_PORT: ${DWH_PORT:-5432}
+    DWH_DB: ${DWH_DB:-steam_dwh}
+    DWH_USER: ${DWH_USER:-steam_loader}
+    DWH_PASSWORD: ${DWH_PASSWORD:-loader_dev_password}
+    # Алиасы для совместимости со scripts/load_raw_ods.py
+    POSTGRES_HOST: ${DWH_HOST:-postgres}
+    POSTGRES_PORT: ${DWH_PORT:-5432}
+    POSTGRES_DB: ${DWH_DB:-steam_dwh}
+    POSTGRES_LOADER_USER: ${DWH_USER:-steam_loader}
+    POSTGRES_LOADER_PASSWORD: ${DWH_PASSWORD:-loader_dev_password}
+    # Параметры DAG и витрины рынка
+    AIRFLOW_DWH_SCHEDULE: ${AIRFLOW_DWH_SCHEDULE:-*/15 * * * *}
+    MARKET_SNAPSHOT_DATE: ${MARKET_SNAPSHOT_DATE:-2025-03-10}
+    MARKET_EXPECTED_GAMES: ${MARKET_EXPECTED_GAMES:-94948}
+    PYTHONPATH: /opt/airflow/project/scripts
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./airflow/logs:/opt/airflow/logs
+    - ./scripts:/opt/airflow/project/scripts:ro
+    - ./sql:/opt/airflow/project/sql:ro
+    - ./data/processed:/opt/airflow/project/data/processed:ro
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on: &airflow-common-depends-on
+    airflow-postgres:
+      condition: service_healthy
+    postgres:
+      condition: service_healthy
+
+services:
+  airflow-postgres:
+    image: postgres:16-alpine
+    container_name: baraban-airflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${AIRFLOW_DB_NAME:-airflow}
+      POSTGRES_USER: ${AIRFLOW_DB_USER:-airflow}
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow_dev_password}
+      TZ: UTC
+    volumes:
+      - airflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: baraban-airflow-init
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate &&
+        airflow users create \
+          --username "$${AIRFLOW_ADMIN_USER:-admin}" \
+          --password "$${AIRFLOW_ADMIN_PASSWORD:-admin}" \
+          --firstname Steam \
+          --lastname DWH \
+          --role Admin \
+          --email "$${AIRFLOW_ADMIN_EMAIL:-admin@example.com}" || true
+    environment:
+      <<: *airflow-common-env
+      AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER:-admin}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-admin}
+      AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:-admin@example.com}
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: baraban-airflow-webserver
+    command: webserver
+    restart: unless-stopped
+    ports:
+      - "${AIRFLOW_WEBSERVER_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: baraban-airflow-scheduler
+    command: scheduler
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "airflow jobs check --job-type SchedulerJob --hostname \"$$HOSTNAME\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+volumes:
+  airflow_pgdata:
+    name: baraban_airflow_pgdata

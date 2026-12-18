@@ -1,0 +1,296 @@
+{
+  "generated_at_utc": "2026-12-18 22:24:13 UTC",
+  "dag_id": "steam_dwh_batch_pipeline",
+  "import_errors": [],
+  "health": {
+    "http_status": 200,
+    "body": {
+      "dag_processor": {
+        "latest_dag_processor_heartbeat": null,
+        "status": null
+      },
+      "metadatabase": {
+        "status": "healthy"
+      },
+      "scheduler": {
+        "latest_scheduler_heartbeat": "2026-12-18T22:21:55.926134+00:00",
+        "status": "healthy"
+      },
+      "triggerer": {
+        "latest_triggerer_heartbeat": null,
+        "status": null
+      }
+    }
+  },
+  "db_baseline": {
+    "raw_total": 800000,
+    "raw_distinct_row_seq": 800000,
+    "ods_games": 94948,
+    "ods_games_distinct_appid": 94948,
+    "ods_reviews": 705052,
+    "ods_reviews_distinct_row_seq": 705052,
+    "max_batch_id": 13,
+    "load_batch_success_count": 11,
+    "load_batch_failed_count": 2
+  },
+  "runs": {
+    "seq1": {
+      "run_id": "l4_seq1_20261218_222152",
+      "conf": {
+        "mode": "next",
+        "batch_size_rg": 1
+      },
+      "state": "success",
+      "elapsed_sec": 14.64,
+      "task_states": {
+        "check_dwh_and_source": "success",
+        "load_raw_ods": "success",
+        "transform_dds": "success",
+        "refresh_dm_reviews": "success",
+        "refresh_dm_market": "success",
+        "verify_batch_integrity": "success"
+      }
+    },
+    "seq2": {
+      "run_id": "l4_seq2_20261218_222152",
+      "conf": {
+        "mode": "next",
+        "batch_size_rg": 1
+      },
+      "state": "success",
+      "elapsed_sec": 15.11,
+      "task_states": {
+        "check_dwh_and_source": "success",
+        "load_raw_ods": "success",
+        "transform_dds": "success",
+        "refresh_dm_reviews": "success",
+        "refresh_dm_market": "success",
+        "verify_batch_integrity": "success"
+      }
+    },
+    "replay": {
+      "run_id": "l4_replay_20261218_222152",
+      "conf": {
+        "mode": "replay",
+        "batch_id": 15
+      },
+      "state": "success",
+      "elapsed_sec": 14.72,
+      "task_states": {
+        "check_dwh_and_source": "success",
+        "load_raw_ods": "success",
+        "transform_dds": "success",
+        "refresh_dm_reviews": "success",
+        "refresh_dm_market": "success",
+        "verify_batch_integrity": "success"
+      }
+    },
+    "fail_load_raw_ods": {
+      "run_id": "l4_fail_load_20261218_222152",
+      "conf": {
+        "mode": "next",
+        "batch_size_rg": 1,
+        "simulate_error_step": "load_raw_ods"
+      },
+      "state": "failed",
+      "elapsed_sec": 14.85,
+      "task_states": {
+        "refresh_dm_reviews": "upstream_failed",
+        "check_dwh_and_source": "success",
+        "load_raw_ods": "failed",
+        "transform_dds": "upstream_failed",
+        "refresh_dm_market": "upstream_failed",
+        "verify_batch_integrity": "upstream_failed"
+      }
+    },
+    "recover": {
+      "run_id": "l4_recover_20261218_222152",
+      "conf": {
+        "mode": "next",
+        "batch_size_rg": 1
+      },
+      "state": "success",
+      "elapsed_sec": 14.65,
+      "task_states": {
+        "check_dwh_and_source": "success",
+        "load_raw_ods": "success",
+        "transform_dds": "success",
+        "refresh_dm_reviews": "success",
+        "refresh_dm_market": "success",
+        "verify_batch_integrity": "success"
+      }
+    },
+    "fail_transform_dds": {
+      "run_id": "l4_fail_dds_20261218_222152",
+      "conf": {
+        "mode": "replay",
+        "batch_id": 18,
+        "simulate_error_step": "transform_dds"
+      },
+      "state": "failed",
+      "elapsed_sec": 15.28,
+      "task_states": {
+        "check_dwh_and_source": "success",
+        "load_raw_ods": "success",
+        "refresh_dm_reviews": "upstream_failed",
+        "transform_dds": "failed",
+        "refresh_dm_market": "upstream_failed",
+        "verify_batch_integrity": "upstream_failed"
+      }
+    }
+  },
+  "db_snapshots": {
+    "after_seq": {
+      "raw_total": 1000000,
+      "raw_distinct_row_seq": 1000000,
+      "ods_games": 94948,
+      "ods_games_distinct_appid": 94948,
+      "ods_reviews": 905052,
+      "ods_reviews_distinct_row_seq": 905052,
+      "max_batch_id": 15,
+      "load_batch_success_count": 13,
+      "load_batch_failed_count": 2
+    },
+    "after_replay": {
+      "raw_total": 1000000,
+      "raw_distinct_row_seq": 1000000,
+      "ods_games": 94948,
+      "ods_games_distinct_appid": 94948,
+      "ods_reviews": 905052,
+      "ods_reviews_distinct_row_seq": 905052,
+      "max_batch_id": 16,
+      "load_batch_success_count": 14,
+      "load_batch_failed_count": 2
+    },
+    "after_fail_load": {
+      "raw_total": 1000000,
+      "raw_distinct_row_seq": 1000000,
+      "ods_games": 94948,
+      "ods_games_distinct_appid": 94948,
+      "ods_reviews": 905052,
+      "ods_reviews_distinct_row_seq": 905052,
+      "max_batch_id": 17,
+      "load_batch_success_count": 14,
+      "load_batch_failed_count": 3
+    },
+    "after_recover": {
+      "raw_total": 1100000,
+      "raw_distinct_row_seq": 1100000,
+      "ods_games": 94948,
+      "ods_games_distinct_appid": 94948,
+      "ods_reviews": 1005052,
+      "ods_reviews_distinct_row_seq": 1005052,
+      "max_batch_id": 18,
+      "load_batch_success_count": 15,
+      "load_batch_failed_count": 3
+    },
+    "after_fail_dds": {
+      "raw_total": 1100000,
+      "raw_distinct_row_seq": 1100000,
+      "ods_games": 94948,
+      "ods_games_distinct_appid": 94948,
+      "ods_reviews": 1005052,
+      "ods_reviews_distinct_row_seq": 1005052,
+      "max_batch_id": 19,
+      "load_batch_success_count": 16,
+      "load_batch_failed_count": 3
+    }
+  },
+  "new_batch_log_rows": [
+    {
+      "batch_id": 14,
+      "rg_from": 8,
+      "rg_to": 8,
+      "row_seq_from": 800001,
+      "row_seq_to": 900000,
+      "status": "success",
+      "is_replay": false,
+      "duration_sec": 5.948,
+      "rows_read": 100000,
+      "rows_games": 0,
+      "rows_reviews": 100000,
+      "error_message": null
+    },
+    {
+      "batch_id": 15,
+      "rg_from": 9,
+      "rg_to": 9,
+      "row_seq_from": 900001,
+      "row_seq_to": 1000000,
+      "status": "success",
+      "is_replay": false,
+      "duration_sec": 6.449,
+      "rows_read": 100000,
+      "rows_games": 0,
+      "rows_reviews": 100000,
+      "error_message": null
+    },
+    {
+      "batch_id": 16,
+      "rg_from": 9,
+      "rg_to": 9,
+      "row_seq_from": 900001,
+      "row_seq_to": 1000000,
+      "status": "success",
+      "is_replay": true,
+      "duration_sec": 6.779,
+      "rows_read": 100000,
+      "rows_games": 0,
+      "rows_reviews": 100000,
+      "error_message": null
+    },
+    {
+      "batch_id": 17,
+      "rg_from": 10,
+      "rg_to": 10,
+      "row_seq_from": 1000001,
+      "row_seq_to": 1100000,
+      "status": "failed",
+      "is_replay": false,
+      "duration_sec": 6.382,
+      "rows_read": 100000,
+      "rows_games": 0,
+      "rows_reviews": 100000,
+      "error_message": "RuntimeError: Simulated failure before commit (--simulate-error)"
+    },
+    {
+      "batch_id": 18,
+      "rg_from": 10,
+      "rg_to": 10,
+      "row_seq_from": 1000001,
+      "row_seq_to": 1100000,
+      "status": "success",
+      "is_replay": false,
+      "duration_sec": 6.191,
+      "rows_read": 100000,
+      "rows_games": 0,
+      "rows_reviews": 100000,
+      "error_message": null
+    },
+    {
+      "batch_id": 19,
+      "rg_from": 10,
+      "rg_to": 10,
+      "row_seq_from": 1000001,
+      "row_seq_to": 1100000,
+      "status": "success",
+      "is_replay": true,
+      "duration_sec": 6.794,
+      "rows_read": 100000,
+      "rows_games": 0,
+      "rows_reviews": 100000,
+      "error_message": null
+    }
+  ],
+  "checks": {
+    "dag_zero_import_errors": true,
+    "dag_visible": true,
+    "webui_healthy": true,
+    "scenario1_two_sequential_runs_success": true,
+    "scenario2_replay_idempotent_zero_dups": true,
+    "scenario3a_load_failure_blocks_downstream_and_rolls_back": true,
+    "scenario3b_recovery_resumes_exact_same_rg": true,
+    "scenario3c_dds_failure_blocks_dm_and_verify": true
+  },
+  "all_checks_passed": true
+}
